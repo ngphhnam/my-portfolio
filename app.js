@@ -384,15 +384,35 @@
         'Optimized SQL Server stored procedures for large-scale transaction queries.'
       ],
       tech: ['ASP.NET', 'Astro', 'SQL Server', 'JavaScript', 'REST API'],
-      live: '',
+      live: 'https://vandamafrica.netlify.app/',
       github: '',
       images: [
         './images/africa-1.png',
         './images/africa-2.png'
       ]
     },
+    dieunha: {
+      code: 'P_02 // DIEUNHA CASHEW',
+      period: '2026',
+      category: 'FULLSTACK & MOBILE E-COMMERCE',
+      title: 'DieuNha Cashew E-Commerce (dieunha.store)',
+      desc: 'End-to-end specialty cashew e-commerce ecosystem comprising a Next.js storefront, a TypeScript Express + Prisma/PostgreSQL REST API, and a React Native Admin mobile app with instant Firebase push notifications.',
+      features: [
+        'Modern responsive storefront built with Next.js 16, React 19, and Tailwind CSS v4.',
+        'RESTful API backend using Express, TypeScript, Prisma ORM, and PostgreSQL with JWT & Helmet security.',
+        'React Native Admin app (iOS & Android) integrated with Firebase Cloud Messaging for real-time order alerts.',
+        'Complete product catalog, cart, checkout, and admin order-fulfillment workflows.'
+      ],
+      tech: ['Next.js', 'React', 'TypeScript', 'Node.js (Express)', 'Prisma', 'PostgreSQL', 'React Native', 'Firebase'],
+      live: 'https://dieunha.store',
+      github: '',
+      images: [
+        './images/dieunha-1.png',
+        './images/dieunha-2.png'
+      ]
+    },
     bewaco: {
-      code: 'P_02 // BEWACO & NAWARUCO',
+      code: 'P_03 // BEWACO & NAWARUCO',
       period: '04/2026 – NOW',
       category: 'WATER UTILITY ERP',
       title: 'BEWACO & NAWARUCO Utility Systems',
@@ -412,7 +432,7 @@
       ]
     },
     phuhoafresh: {
-      code: 'P_03 // PHUHOAFRESH ERP',
+      code: 'P_04 // PHUHOAFRESH ERP',
       period: '06/2025 – 03/2026',
       category: 'ENTERPRISE / ERP',
       title: 'PhuHoaFresh ERP System',
@@ -433,7 +453,7 @@
       ]
     },
     speaking: {
-      code: 'P_04 // AI IELTS SPEAKING',
+      code: 'P_05 // AI IELTS SPEAKING',
       period: '10/2025 – 01/2026',
       category: 'AI & SPEECH',
       title: 'AI IELTS Speaking Practice Website',
@@ -454,7 +474,7 @@
       ]
     },
     quizlearn: {
-      code: 'P_05 // QUIZLEARN FLASHCARDS',
+      code: 'P_06 // QUIZLEARN FLASHCARDS',
       period: '12/2024 – 04/2025',
       category: 'EDTECH / FULLSTACK',
       title: 'QuizLearn Flashcards Platform',
@@ -476,7 +496,7 @@
       ]
     },
     ecommerce: {
-      code: 'P_06 // MULTI-VENDOR E-COMMERCE',
+      code: 'P_07 // MULTI-VENDOR E-COMMERCE',
       period: '06/2024 – 09/2024',
       category: 'E-COMMERCE',
       title: 'Multi-Vendor E-Commerce Website',

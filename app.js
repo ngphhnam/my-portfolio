@@ -371,8 +371,50 @@
   // 4. PROJECT DETAIL MODAL & IMAGE GALLERY
   // ==========================================
   const PROJECT_DATA = {
+    kientrucviet: {
+      code: 'P_01 // KIEN TRUC VIET',
+      period: 'WORDPRESS',
+      category: 'CORPORATE / ARCHITECTURE',
+      title: 'Kiến Trúc Việt — Corporate Website',
+      desc: 'Corporate showcase and portfolio website for Kiến Trúc Việt, highlighting architectural design, interior projects, construction capabilities, and direct client consultation.',
+      features: [
+        'Custom WordPress templates tailored for architectural & interior design showcases.',
+        'Structured project portfolio with categorized galleries and detail pages.',
+        'Integrated consultation & quotation request forms for prospective clients.',
+        'SEO-optimized markup and responsive layout across desktop, tablet, and mobile.'
+      ],
+      tech: ['WordPress', 'Custom Theme', 'ACF', 'SEO', 'Responsive UI'],
+      live: 'https://kientrucviet.vn/',
+      github: '',
+      images: [
+        './images/kientrucviet-1.jpg',
+        './images/kientrucviet-2.jpg',
+        './images/kientrucviet-3.jpg'
+      ]
+    },
+    ruousi: {
+      code: 'P_02 // RUOUSI.VN',
+      period: 'WORDPRESS',
+      category: 'WHOLESALE E-COMMERCE',
+      title: 'Rượu Sỉ — Wholesale E-Commerce',
+      desc: 'WordPress & WooCommerce corporate e-commerce platform for Rượu Sỉ, enabling customers and B2B partners to browse imported wines and spirits, compare wholesale/retail options, and place inquiries.',
+      features: [
+        'WooCommerce product catalog with category, origin, and price-range filtering.',
+        'Optimized wholesale/retail ordering and quick consultation workflows.',
+        'SEO product schema, fast image loading, and page caching optimization.',
+        'Mobile-first storefront design for seamless browsing.'
+      ],
+      tech: ['WordPress', 'WooCommerce', 'Elementor', 'SEO', 'Caching'],
+      live: 'https://ruousi.vn/',
+      github: '',
+      images: [
+        './images/ruousi-1.jpg',
+        './images/ruousi-2.jpg',
+        './images/ruousi-3.jpg'
+      ]
+    },
     africa: {
-      code: 'P_01 // AFRICA & AFRICA WEB',
+      code: 'P_03 // AFRICA & AFRICA WEB',
       period: '04/2026 – NOW',
       category: 'ERP & WEB PORTAL',
       title: 'Africa Sales, Debt & Web Platform',
@@ -387,12 +429,11 @@
       live: 'https://vandamafrica.netlify.app/',
       github: '',
       images: [
-        './images/africa-1.png',
-        './images/africa-2.png'
+        './images/africa-1.png'
       ]
     },
     dieunha: {
-      code: 'P_02 // DIEUNHA CASHEW',
+      code: 'P_04 // DIEUNHA CASHEW',
       period: '2026',
       category: 'FULLSTACK & MOBILE E-COMMERCE',
       title: 'DieuNha Cashew E-Commerce (dieunha.store)',
@@ -412,7 +453,7 @@
       ]
     },
     bewaco: {
-      code: 'P_03 // BEWACO & NAWARUCO',
+      code: 'P_05 // BEWACO & NAWARUCO',
       period: '04/2026 – NOW',
       category: 'WATER UTILITY ERP',
       title: 'BEWACO & NAWARUCO Utility Systems',
@@ -432,7 +473,7 @@
       ]
     },
     phuhoafresh: {
-      code: 'P_04 // PHUHOAFRESH ERP',
+      code: 'P_06 // PHUHOAFRESH ERP',
       period: '06/2025 – 03/2026',
       category: 'ENTERPRISE / ERP',
       title: 'PhuHoaFresh ERP System',
@@ -458,7 +499,7 @@
       ]
     },
     speaking: {
-      code: 'P_05 // AI IELTS SPEAKING',
+      code: 'P_07 // AI IELTS SPEAKING',
       period: '10/2025 – 01/2026',
       category: 'AI & SPEECH',
       title: 'AI IELTS Speaking Practice Website',
@@ -479,7 +520,7 @@
       ]
     },
     quizlearn: {
-      code: 'P_06 // QUIZLEARN FLASHCARDS',
+      code: 'P_08 // QUIZLEARN FLASHCARDS',
       period: '12/2024 – 04/2025',
       category: 'EDTECH / FULLSTACK',
       title: 'QuizLearn Flashcards Platform',
@@ -502,7 +543,7 @@
       ]
     },
     ecommerce: {
-      code: 'P_07 // MULTI-VENDOR E-COMMERCE',
+      code: 'P_09 // MULTI-VENDOR E-COMMERCE',
       period: '06/2024 – 09/2024',
       category: 'E-COMMERCE',
       title: 'Multi-Vendor E-Commerce Website',

@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NAM.NGUYEN // FULLSTACK DEVELOPER</title>
+  <meta name="description" content="Brutalist Portfolio of Nguyen Phan Hoai Nam - Fullstack Developer specializing in React, Next.js, Node.js, ASP.NET, PostgreSQL & Microservices." />
+
+  <!-- Brutalist Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Three.js Fullscreen Background Canvas -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Toast Notification -->
+  <div class="brutal-toast" id="brutalToast" role="status" aria-live="polite">COPIED TO CLIPBOARD</div>
+
+  <!-- Top Utility Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#hero" class="brand-tag">
+        <span class="status-dot"></span>
+        NPHN_DEV.EXE
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#about" class="nav-link">[01] ABOUT</a>
+        <a href="#experience" class="nav-link">[02] EXPERIENCE</a>
+        <a href="#projects" class="nav-link">[03] PROJECTS</a>
+        <a href="#skills" class="nav-link">[04] STACK</a>
+        <a href="#contact" class="nav-link nav-cta">HIRE_ME()</a>
+      </nav>
+
+      <div class="topbar-meta">
+        <span id="liveClock" class="mono-badge">HCM --:--:--</span>
+        <button id="themeToggle" class="brutal-btn-sm" title="Switch 3D & Theme Accent">MODE: LIME</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-main brutal-box">
+          <div class="hero-eyebrow">
+            <span class="tag-pill tag-black">FULLSTACK DEVELOPER</span>
+            <span class="tag-pill tag-lime">2+ YEARS EXP</span>
+            <span class="tag-pill tag-orange">TOEIC 860</span>
+          </div>
+
+          <h1 class="hero-title">
+            NGUYEN PHAN<br />
+            <span class="wipe-name" data-text="HOAI NAM">
+              <span class="actual-text">HOAI NAM</span>
+              <span aria-hidden="true" class="hover-text">HOAI NAM</span>
+            </span>
+          </h1>
+
+          <p class="hero-lead">
+            Building scalable web applications, microservices &amp; high-performance systems with
+            <strong>React / Next.js</strong>, <strong>Node.js</strong>, <strong>ASP.NET</strong>,
+            <strong>PostgreSQL</strong> &amp; <strong>Docker / Jenkins CI/CD</strong>.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="brutal-btn btn-primary">VIEW PROJECTS ↗</a>
+            <button class="brutal-btn btn-secondary" data-copy="nphnamm@gmail.com">COPY EMAIL</button>
+            <a href="https://github.com/ngphhnam" target="_blank" rel="noopener noreferrer" class="brutal-btn btn-outline">GITHUB ↗</a>
+            <a href="https://linkedin.com/in/nphnamm" target="_blank" rel="noopener noreferrer" class="brutal-btn btn-outline">LINKEDIN ↗</a>
+          </div>
+        </div>
+
+        <!-- Brutalist Spec Card + 3D HUD -->
+        <aside class="hero-side">
+          <div class="brutal-box spec-card">
+            <div class="spec-header">
+              <span>// SYSTEM_PROFILE</span>
+              <span>LOC: THU DUC, HCMC</span>
+            </div>
+            <ul class="spec-list">
+              <li>
+                <span class="spec-k">ROLE</span>
+                <span class="spec-v">Fullstack Developer</span>
+              </li>
+              <li>
+                <span class="spec-k">EDUCATION</span>
+                <span class="spec-v">UTC2 (2021 – 2026) · IT</span>
+              </li>
+              <li>
+                <span class="spec-k">EMAIL</span>
+                <span class="spec-v"><a href="mailto:nphnamm@gmail.com">nphnamm@gmail.com</a></span>
+              </li>
+              <li>
+                <span class="spec-k">PHONE</span>
+                <span class="spec-v"><button class="inline-copy" data-copy="0977187016">0977187016 ❐</button></span>
+              </li>
+              <li>
+                <span class="spec-k">STATUS</span>
+                <span class="spec-v text-lime-dark">OPEN TO OPPORTUNITIES</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="brutal-box hud-card">
+            <div class="hud-header">
+              <span>THREE.JS // 3D ENGINE</span>
+              <span id="fpsCounter">60 FPS</span>
+            </div>
+            <p class="hud-desc">Interactive 3D wireframe geometry &amp; particle field. Move cursor or scroll to warp perspective.</p>
+            <div class="hud-controls">
+              <button class="brutal-btn-sm" id="shapeBtn">SHAPE: ICOSAHEDRON</button>
+              <button class="brutal-btn-sm" id="spinBtn">BOOST SPIN ⚡</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- MARQUEE TICKER -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track">
+        <span>NEXT.JS</span><span>✦</span>
+        <span>REACT.JS</span><span>✦</span>
+        <span>NODE.JS / EXPRESS</span><span>✦</span>
+        <span>ASP.NET CORE</span><span>✦</span>
+        <span>POSTGRESQL</span><span>✦</span>
+        <span>GRPC MICROSERVICES</span><span>✦</span>
+        <span>DOCKER &amp; JENKINS CI/CD</span><span>✦</span>
+        <span>SIGNALR / SOCKET.IO</span><span>✦</span>
+        <span>NEXT.JS</span><span>✦</span>
+        <span>REACT.JS</span><span>✦</span>
+        <span>NODE.JS / EXPRESS</span><span>✦</span>
+        <span>ASP.NET CORE</span><span>✦</span>
+        <span>POSTGRESQL</span><span>✦</span>
+        <span>GRPC MICROSERVICES</span><span>✦</span>
+        <span>DOCKER &amp; JENKINS CI/CD</span><span>✦</span>
+        <span>SIGNALR / SOCKET.IO</span><span>✦</span>
+      </div>
+    </div>
+
+    <!-- ABOUT & EDUCATION SECTION -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">01</span>
+          <h2>ABOUT &amp; EDUCATION</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="brutal-box about-card">
+            <h3>// SUMMARY</h3>
+            <p>
+              Fullstack Developer with over <strong>2 years of hands-on experience</strong> building and deploying
+              scalable web applications. Strong expertise in <strong>React.js, Next.js, Node.js, ASP.NET, PostgreSQL</strong>,
+              and <strong>microservices architecture</strong>.
+            </p>
+            <p>
+              Skilled in <strong>CI/CD pipelines (Jenkins)</strong>, <strong>Docker containerization</strong>, and
+              high-performance system design. Passionate about delivering clean, user-centric code and continuously
+              improving technical skills.
+            </p>
+          </div>
+
+          <div class="brutal-box edu-card">
+            <h3>// EDUCATION &amp; CERTIFICATIONS</h3>
+            <div class="edu-item">
+              <div class="edu-top">
+                <span class="tag-pill tag-black">2021 – 2026</span>
+                <span class="tag-pill tag-lime">BACHELOR OF IT</span>
+              </div>
+              <h4>University of Transport and Communications – Campus in Ho Chi Minh City (UTC2)</h4>
+              <p>Major: Information Technology</p>
+            </div>
+
+            <div class="edu-divider"></div>
+
+            <div class="edu-item">
+              <div class="edu-top">
+                <span class="tag-pill tag-orange">02/2025</span>
+                <span class="tag-pill tag-black">CERTIFICATION</span>
+              </div>
+              <h4>TOEIC 860 – Reading &amp; Listening</h4>
+              <p>Fluent in technical documentation &amp; English communication.</p>
+            </div>
+
+            <div class="edu-divider"></div>
+
+            <div class="interests-row">
+              <span class="mono-label">INTERESTS:</span>
+              <span class="tag-pill">CODING</span>
+              <span class="tag-pill">LISTENING TO MUSIC</span>
+              <span class="tag-pill">PLAYING FOOTBALL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK EXPERIENCE SECTION -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">02</span>
+          <h2>WORK EXPERIENCE</h2>
+        </div>
+
+        <div class="exp-list">
+          <!-- Exp 0: Vecto Company -->
+          <article class="brutal-box exp-card">
+            <div class="exp-header">
+              <div>
+                <div class="exp-meta">
+                  <span class="tag-pill tag-lime">APRIL 2026 – NOW</span>
+                  <span class="tag-pill tag-orange">CURRENT</span>
+                </div>
+                <h3>Vecto Company — Fullstack Developer</h3>
+                <p class="exp-project">PROJECTS: AFRICA / BEWACO / NAWARUCO</p>
+              </div>
+              <button class="brutal-btn-sm toggle-exp" aria-expanded="true">HIDE DETAILS −</button>
+            </div>
+
+            <p class="exp-summary">
+              Building and maintaining enterprise management systems, water-utility ERP platforms, and debt/sales
+              reconciliation portals.
+            </p>
+
+            <div class="exp-details">
+              <ul>
+                <li><strong>Africa &amp; Africa Web:</strong> Built enterprise sales, debt reconciliation (CongNo), payment tracking, and web storefront with <strong>ASP.NET</strong> &amp; <strong>Astro</strong>.</li>
+                <li><strong>BEWACO &amp; NAWARUCO:</strong> Developed and containerized water-utility management systems using <strong>ASP.NET Core</strong>, <strong>SQL Server</strong>, and <strong>Docker</strong>.</li>
+              </ul>
+            </div>
+
+            <div class="tech-row">
+              <span>ASP.NET Core</span><span>SQL Server</span><span>Astro</span><span>Docker</span><span>REST API</span>
+            </div>
+          </article>
+
+          <!-- Exp 1 -->
+          <article class="brutal-box exp-card">
+            <div class="exp-header">
+              <div>
+                <div class="exp-meta">
+                  <span class="tag-pill tag-black">JUNE 2025 – MARCH 2026</span>
+                  <span class="tag-pill tag-black">TEAM SIZE: 15</span>
+                </div>
+                <h3>HIAI Company — Fullstack Developer</h3>
+                <p class="exp-project">PROJECT: PHUHOAFRESH ERP</p>
+              </div>
+              <button class="brutal-btn-sm toggle-exp" aria-expanded="true">HIDE DETAILS −</button>
+            </div>
+
+            <p class="exp-summary">
+              Developed a comprehensive ERP system for business management, featuring modules for inventory, sales,
+              and accounting to streamline operations with a modern, scalable architecture.
+            </p>
+
+            <div class="exp-details">
+              <ul>
+                <li>Set up and managed CI/CD pipelines using <strong>Jenkins</strong> to automate build, test, and deployment processes.</li>
+                <li>Configured and deployed the web application on a self-hosted server, optimizing for performance and scalability.</li>
+                <li>Developed full-stack features using <strong>Next.js</strong> (frontend) and <strong>Node.js / Express</strong> (backend) with <strong>PostgreSQL</strong>.</li>
+                <li>Designed and implemented an <strong>accounting module</strong> for financial transactions, reporting, and reconciliation.</li>
+                <li>Managed task assignments and conducted code reviews to ensure high code quality and project standards.</li>
+              </ul>
+            </div>
+
+            <div class="tech-row">
+              <span>Next.js</span><span>Shadcn UI</span><span>Node.js (Express)</span><span>PostgreSQL</span><span>Jenkins CI/CD</span>
+            </div>
+          </article>
+
+          <!-- Exp 2 -->
+          <article class="brutal-box exp-card">
+            <div class="exp-header">
+              <div>
+                <div class="exp-meta">
+                  <span class="tag-pill tag-black">JAN 2024 – JUNE 2025</span>
+                  <span class="tag-pill tag-orange">TEAM SIZE: 10</span>
+                </div>
+                <h3>NTADA STUDIO — Fullstack Developer</h3>
+                <p class="exp-project">PROJECT: FOCFOC Social Media</p>
+              </div>
+              <button class="brutal-btn-sm toggle-exp" aria-expanded="true">HIDE DETAILS −</button>
+            </div>
+
+            <p class="exp-summary">
+              Developed an interactive social networking platform for creating, reading, and sharing comics, emphasizing
+              seamless user experiences and modern UI/UX.
+            </p>
+
+            <div class="exp-details">
+              <ul>
+                <li>Built frontend UI with <strong>React.js, Next.js, Redux Toolkit</strong>, and responsive <strong>Ant Design</strong> components.</li>
+                <li>Built robust backend APIs using <strong>ASP.NET</strong> and managed relational data with <strong>PostgreSQL</strong>.</li>
+                <li>Architected <strong>microservices with gRPC</strong> for high-performance inter-service communication (user, content, payment services).</li>
+                <li>Implemented <strong>SignalR</strong> for real-time content updates and user interactions.</li>
+                <li>Developed real-time chat using <strong>Socket.IO &amp; Node.js</strong>, storing messages in <strong>MongoDB</strong> with typing indicators and read receipts.</li>
+              </ul>
+            </div>
+
+            <div class="tech-row">
+              <span>React.js</span><span>Next.js</span><span>Redux Toolkit</span><span>Ant Design</span><span>ASP.NET</span><span>PostgreSQL</span><span>gRPC</span><span>SignalR</span><span>Socket.IO</span><span>MongoDB</span>
+            </div>
+          </article>
+
+          <!-- Exp 3 -->
+          <article class="brutal-box exp-card">
+            <div class="exp-header">
+              <div>
+                <div class="exp-meta">
+                  <span class="tag-pill tag-black">FEB 2025 – JUNE 2025</span>
+                  <span class="tag-pill tag-black">TEAM SIZE: 2</span>
+                </div>
+                <h3>NTADA STUDIO — Fullstack Developer</h3>
+                <p class="exp-project">PROJECT: TadaSuite (Internal Token &amp; Rewards Platform)</p>
+              </div>
+              <button class="brutal-btn-sm toggle-exp" aria-expanded="true">HIDE DETAILS −</button>
+            </div>
+
+            <p class="exp-summary">
+              A company-internal platform for managing employees, distributing rewards using company-issued tokens,
+              and enabling token transfers and staking for performance incentives.
+            </p>
+
+            <div class="exp-details">
+              <ul>
+                <li>Designed dashboards with <strong>Ant Design</strong> for reward history, staking management, and performance tracking.</li>
+                <li>Integrated secure token reward logic into the UI for receiving, transferring, and staking tokens.</li>
+                <li>Supported real-time balance updates and transaction notifications using <strong>SignalR</strong>.</li>
+                <li>Integrated PostgreSQL-backed APIs for managing staking records and token transaction history.</li>
+              </ul>
+            </div>
+
+            <div class="tech-row">
+              <span>React.js</span><span>Next.js</span><span>Redux Toolkit</span><span>Ant Design</span><span>ASP.NET</span><span>PostgreSQL</span><span>gRPC</span><span>SignalR</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">03</span>
+          <h2>SELECTED PROJECTS</h2>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter projects">
+          <button class="brutal-btn-sm active" data-filter="all">ALL (06)</button>
+          <button class="brutal-btn-sm" data-filter="enterprise">ENTERPRISE / ERP</button>
+          <button class="brutal-btn-sm" data-filter="ai">AI &amp; SPEECH</button>
+          <button class="brutal-btn-sm" data-filter="fullstack">WEB / E-COMMERCE</button>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: Africa & Africa Web -->
+          <article class="brutal-box project-card" data-category="enterprise fullstack">
+            <div class="project-top">
+              <span class="tag-pill tag-lime">04/2026 – NOW</span>
+              <span class="project-index">P_01</span>
+            </div>
+            <h3>Africa Sales &amp; Debt Portal</h3>
+            <p class="project-url">VECTO COMPANY · ERP &amp; WEB</p>
+            <p class="project-desc">
+              Dual enterprise management &amp; web storefront system for tracking customer debt reconciliation,
+              payment schedules, and product distribution workflows.
+            </p>
+            <ul class="project-bullets">
+              <li>Detailed debt &amp; payment reconciliation modules</li>
+              <li>Enterprise web portal paired with Astro frontend</li>
+              <li>Excel/financial report export &amp; auditing</li>
+            </ul>
+            <div class="tech-row">
+              <span>ASP.NET</span><span>Astro</span><span>SQL Server</span><span>REST API</span>
+            </div>
+            <div class="project-links">
+              <button type="button" class="brutal-btn-sm btn-primary open-project" data-project="africa">DETAILS +</button>
+              <span class="tag-pill tag-black">ENTERPRISE</span>
+            </div>
+          </article>
+
+          <!-- Project 2: BEWACO & NAWARUCO -->
+          <article class="brutal-box project-card" data-category="enterprise">
+            <div class="project-top">
+              <span class="tag-pill tag-lime">04/2026 – NOW</span>
+              <span class="project-index">P_02</span>
+            </div>
+            <h3>BEWACO &amp; NAWARUCO Utility</h3>
+            <p class="project-url">VECTO COMPANY · WATER UTILITY</p>
+            <p class="project-desc">
+              Water-utility management suite handling meter reading cycles, customer billing, service requests,
+              and containerized deployment for regional water companies.
+            </p>
+            <ul class="project-bullets">
+              <li>Water meter indexing &amp; automated billing</li>
+              <li>Customer contract &amp; payment history tracking</li>
+              <li>Containerized deployment with Docker Compose</li>
+            </ul>
+            <div class="tech-row">
+              <span>ASP.NET Core</span><span>SQL Server</span><span>Docker</span><span>Gulp / JS</span>
+            </div>
+            <div class="project-links">
+              <button type="button" class="brutal-btn-sm btn-primary open-project" data-project="bewaco">DETAILS +</button>
+              <span class="tag-pill tag-black">UTILITY ERP</span>
+            </div>
+          </article>
+
+          <!-- Project 3: PhuHoaFresh ERP -->
+          <article class="brutal-box project-card" data-category="enterprise fullstack">
+            <div class="project-top">
+              <span class="tag-pill tag-black">06/2025 – 03/2026</span>
+              <span class="project-index">P_03</span>
+            </div>
+            <h3>PhuHoaFresh ERP</h3>
+            <p class="project-url">HIAI COMPANY · FULLSTACK ERP</p>
+            <p class="project-desc">
+              Comprehensive ERP system for business management featuring modules for inventory, sales,
+              and financial accounting with automated Jenkins CI/CD on self-hosted servers.
+            </p>
+            <ul class="project-bullets">
+              <li>Inventory, sales &amp; financial accounting modules</li>
+              <li>Automated CI/CD pipelines with Jenkins</li>
+              <li>Self-hosted deployment &amp; query optimization</li>
+            </ul>
+            <div class="tech-row">
+              <span>Next.js</span><span>Shadcn UI</span><span>Node.js (Express)</span><span>PostgreSQL</span><span>Jenkins</span>
+            </div>
+            <div class="project-links">
+              <button type="button" class="brutal-btn-sm btn-primary open-project" data-project="phuhoafresh">DETAILS +</button>
+              <span class="tag-pill tag-black">ERP SYSTEM</span>
+            </div>
+          </article>
+
+          <!-- Project 4: AI IELTS Speaking -->
+          <article class="brutal-box project-card" data-category="ai fullstack">
+            <div class="project-top">
+              <span class="tag-pill tag-orange">10/2025 – 01/2026</span>
+              <span class="project-index">P_04</span>
+            </div>
+            <h3>AI IELTS Speaking Practice</h3>
+            <p class="project-url">speaking-practice.ddns.net</p>
+            <p class="project-desc">
+              AI-powered IELTS Speaking platform with real-time speech recognition, automated band scoring
+              (Pronunciation, Fluency, Lexical, Grammar), model answers &amp; timed Part 1–3 simulations.
+            </p>
+            <ul class="project-bullets">
+              <li>Real-time speech-to-text via Speech Recognition APIs</li>
+              <li>Automated IELTS descriptor scoring &amp; AI feedback</li>
+              <li>Progress tracking dashboard with visual score charts</li>
+            </ul>
+            <div class="tech-row">
+              <span>Next.js</span><span>Node.js</span><span>PostgreSQL</span><span>AI/LLM APIs</span><span>Tailwind</span><span>Docker</span>
+            </div>
+            <div class="project-links">
+              <button type="button" class="brutal-btn-sm btn-primary open-project" data-project="speaking">DETAILS +</button>
+              <a href="https://speaking-practice.ddns.net" target="_blank" rel="noopener noreferrer" class="brutal-btn-sm btn-lime">LIVE ↗</a>
+              <a href="https://github.com/ngphhnam/speaking-ui" target="_blank" rel="noopener noreferrer" class="brutal-btn-sm">GITHUB ↗</a>
+            </div>
+          </article>
+
+          <!-- Project 5 -->
+          <article class="brutal-box project-card" data-category="fullstack">
+            <div class="project-top">
+              <span class="tag-pill tag-lime">12/2024 – 04/2025</span>
+              <span class="project-index">P_05</span>
+            </div>
+            <h3>QuizLearn Flashcards</h3>
+            <p class="project-url">quizlearn-i6jk.vercel.app</p>
+            <p class="project-desc">
+              Modern flashcard study app with folders, multiple study modes (Multiple-Choice, Write-In, Yes/No),
+              session resume, RBAC auth, and consecutive learning streak calendar.
+            </p>
+            <ul class="project-bullets">
+              <li>Saves unfinished study sessions for instant resume</li>
+              <li>Streak calendar visualization &amp; role-based access</li>
+              <li>Optimized PostgreSQL queries &amp; Shadcn UI</li>
+            </ul>
+            <div class="tech-row">
+              <span>Next.js</span><span>React.js</span><span>Node.js</span><span>PostgreSQL</span><span>Shadcn UI</span><span>Docker</span>
+            </div>
+            <div class="project-links">
+              <button type="button" class="brutal-btn-sm btn-primary open-project" data-project="quizlearn">DETAILS +</button>
+              <a href="https://quizlearn-i6jk.vercel.app/" target="_blank" rel="noopener noreferrer" class="brutal-btn-sm btn-lime">LIVE ↗</a>
+              <a href="https://github.com/nphnamm/FE-QuizLearn" target="_blank" rel="noopener noreferrer" class="brutal-btn-sm">GITHUB ↗</a>
+            </div>
+          </article>
+
+          <!-- Project 6 -->
+          <article class="brutal-box project-card" data-category="fullstack">
+            <div class="project-top">
+              <span class="tag-pill tag-black">06/2024 – 09/2024</span>
+              <span class="project-index">P_06</span>
+            </div>
+            <h3>Multi-Vendor E-Commerce</h3>
+            <p class="project-url">e-commerce-vendors.vercel.app</p>
+            <p class="project-desc">
+              Multi-vendor marketplace supporting buyer/seller registration, product &amp; order management,
+              Stripe &amp; PayPal checkout, and real-time buyer-seller chat.
+            </p>
+            <ul class="project-bullets">
+              <li>Integrated Stripe &amp; PayPal payment gateways</li>
+              <li>Real-time buyer-seller chat with Socket.IO</li>
+              <li>MongoDB query optimization for faster load times</li>
+            </ul>
+            <div class="tech-row">
+              <span>React.js</span><span>Node.js (Express)</span><span>MongoDB</span><span>Socket.IO</span><span>Tailwind CSS</span>
+            </div>
+            <div class="project-links">
+              <button type="button" class="brutal-btn-sm btn-primary open-project" data-project="ecommerce">DETAILS +</button>
+              <a href="https://e-commerce-vendors.vercel.app" target="_blank" rel="noopener noreferrer" class="brutal-btn-sm btn-lime">LIVE ↗</a>
+              <a href="https://github.com/nphnamm/E-commerce-UI" target="_blank" rel="noopener noreferrer" class="brutal-btn-sm">GITHUB ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS MATRIX SECTION -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">04</span>
+          <h2>TECH STACK &amp; SKILLS</h2>
+        </div>
+
+        <div class="skills-grid">
+          <div class="brutal-box skill-box">
+            <div class="skill-title">FRONT-END</div>
+            <div class="skill-tags">
+              <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>TypeScript</span>
+              <span>React.js</span><span>Next.js</span><span>Redux Toolkit</span>
+              <span>Tailwind CSS</span><span>Shadcn UI</span><span>Ant Design</span><span>Bootstrap</span><span>jQuery</span>
+            </div>
+          </div>
+
+          <div class="brutal-box skill-box">
+            <div class="skill-title">BACK-END &amp; DATA</div>
+            <div class="skill-tags">
+              <span>ASP.NET</span><span>Node.js (Express)</span><span>PostgreSQL</span>
+              <span>MongoDB</span><span>SQL Server</span><span>MySQL</span>
+              <span>gRPC</span><span>Protocol Buffers</span><span>SignalR</span><span>Socket.IO</span>
+            </div>
+          </div>
+
+          <div class="brutal-box skill-box">
+            <div class="skill-title">DEVOPS &amp; TOOLS</div>
+            <div class="skill-tags">
+              <span>Docker</span><span>Jenkins (CI/CD)</span><span>Git</span>
+              <span>Firebase</span><span>C / C++</span><span>Java</span><span>WordPress</span>
+            </div>
+          </div>
+
+          <div class="brutal-box skill-box">
+            <div class="skill-title">LANGUAGE &amp; SOFT SKILLS</div>
+            <div class="skill-tags">
+              <span>English (TOEIC 860)</span><span>Problem-Solving</span>
+              <span>Teamwork</span><span>Code Review</span><span>Independent Research</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="brutal-box contact-box">
+          <div class="contact-left">
+            <span class="tag-pill tag-orange">LET'S BUILD SOMETHING RAW &amp; SCALABLE</span>
+            <h2>READY FOR YOUR NEXT SYSTEM.</h2>
+            <p>15 Cong Ly, Thu Duc City, Ho Chi Minh City, Vietnam</p>
+            <div class="contact-actions">
+              <a href="mailto:nphnamm@gmail.com" class="brutal-btn btn-primary">nphnamm@gmail.com ↗</a>
+              <button class="brutal-btn btn-secondary" data-copy="0977187016">CALL: 0977187016</button>
+            </div>
+          </div>
+
+          <div class="contact-right">
+            <a href="https://github.com/ngphhnam" target="_blank" rel="noopener noreferrer" class="social-tile">
+              <span>GITHUB</span>
+              <span>/ngphhnam ↗</span>
+            </a>
+            <a href="https://linkedin.com/in/nphnamm" target="_blank" rel="noopener noreferrer" class="social-tile">
+              <span>LINKEDIN</span>
+              <span>/in/nphnamm ↗</span>
+            </a>
+            <a href="mailto:nphnamm@gmail.com" class="social-tile">
+              <span>DIRECT MAIL</span>
+              <span>nphnamm@gmail.com ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 NGUYEN PHAN HOAI NAM — BRUTALIST EDITION</span>
+      <span>BUILT WITH VANILLA JS + THREE.JS</span>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="project-modal-overlay" id="projectModal" aria-hidden="true">
+    <div class="project-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-topbar">
+        <span class="mono-badge" id="modalMeta">// PROJECT_DETAIL</span>
+        <button type="button" class="brutal-btn-sm btn-secondary" id="closeModalBtn">CLOSE [ESC] ✕</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Gallery -->
+        <div class="modal-gallery">
+          <div class="modal-main-img-wrap" id="modalMainWrap">
+            <img id="modalMainImg" src="" alt="Project screenshot" />
+            <div class="img-placeholder" id="modalImgFallback">
+              <span>NO IMAGE YET</span>
+              <code id="modalImgPath">./images/...</code>
+            </div>
+            <button type="button" class="gallery-nav prev" id="galleryPrev" aria-label="Previous image">◀</button>
+            <button type="button" class="gallery-nav next" id="galleryNext" aria-label="Next image">▶</button>
+          </div>
+          <div class="modal-thumbs" id="modalThumbs"></div>
+        </div>
+
+        <!-- Info -->
+        <div class="modal-info">
+          <div class="modal-tags" id="modalTags"></div>
+          <h2 id="modalTitle">Project Title</h2>
+          <p class="modal-desc" id="modalDesc"></p>
+
+          <h4 class="modal-subtitle">// KEY FEATURES</h4>
+          <ul class="modal-features" id="modalFeatures"></ul>
+
+          <h4 class="modal-subtitle">// TECH STACK</h4>
+          <div class="tech-row" id="modalTech"></div>
+
+          <div class="modal-actions">
+            <a href="#" target="_blank" rel="noopener noreferrer" class="brutal-btn btn-primary" id="modalLiveLink">OPEN LIVE SITE ↗</a>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="brutal-btn btn-outline" id="modalGithubLink">VIEW GITHUB ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Three.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

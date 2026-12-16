@@ -448,8 +448,13 @@
       live: '',
       github: '',
       images: [
-        './images/phuhoafresh-1.png',
-        './images/phuhoafresh-2.png'
+        './images/phf-1.jpg',
+        './images/phf-2.jpg',
+        './images/phf-3.jpg',
+        './images/phf-4.jpg',
+        './images/phf-5.jpg',
+        './images/phf-6.jpg',
+        './images/phf-7.jpg'
       ]
     },
     speaking: {
@@ -492,7 +497,8 @@
       github: 'https://github.com/nphnamm/FE-QuizLearn',
       images: [
         './images/quizlearn-1.png',
-        './images/quizlearn-2.png'
+        './images/quizlearn-2.png',
+        './images/quizlearn-3.png'
       ]
     },
     ecommerce: {
@@ -525,6 +531,15 @@
   const modalThumbs = document.getElementById('modalThumbs');
   const prevBtn = document.getElementById('galleryPrev');
   const nextBtn = document.getElementById('galleryNext');
+  const galleryCounter = document.getElementById('galleryCounter');
+  const galleryZoomBtn = document.getElementById('galleryZoomBtn');
+
+  const lightbox = document.getElementById('imageLightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxCounter = document.getElementById('lightboxCounter');
+  const closeLightboxBtn = document.getElementById('closeLightboxBtn');
+  const lightboxPrev = document.getElementById('lightboxPrev');
+  const lightboxNext = document.getElementById('lightboxNext');
 
   let activeImages = [];
   let activeImgIdx = 0;
@@ -537,6 +552,13 @@
     modalMainWrap.classList.remove('is-missing');
     modalImgPath.textContent = src;
     modalMainImg.src = src;
+    if (galleryCounter) {
+      galleryCounter.textContent = `${activeImgIdx + 1} / ${activeImages.length}`;
+    }
+    if (lightbox && lightbox.classList.contains('open')) {
+      lightboxImg.src = src;
+      lightboxCounter.textContent = `IMAGE ${activeImgIdx + 1} / ${activeImages.length}`;
+    }
     modalMainImg.onerror = () => {
       modalMainWrap.classList.add('is-missing');
     };
@@ -544,6 +566,20 @@
     modalThumbs.querySelectorAll('.modal-thumb').forEach((thumb, i) => {
       thumb.classList.toggle('active', i === activeImgIdx);
     });
+  }
+
+  function openLightbox() {
+    if (!lightbox || !activeImages.length || modalMainWrap.classList.contains('is-missing')) return;
+    lightboxImg.src = activeImages[activeImgIdx];
+    lightboxCounter.textContent = `IMAGE ${activeImgIdx + 1} / ${activeImages.length}`;
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
   }
 
   function openProjectModal(key) {
@@ -618,6 +654,18 @@
 
   if (prevBtn) prevBtn.addEventListener('click', () => renderGalleryImage(activeImgIdx - 1));
   if (nextBtn) nextBtn.addEventListener('click', () => renderGalleryImage(activeImgIdx + 1));
+  if (modalMainImg) modalMainImg.addEventListener('click', openLightbox);
+  if (galleryZoomBtn) galleryZoomBtn.addEventListener('click', openLightbox);
+  if (lightboxPrev) lightboxPrev.addEventListener('click', () => renderGalleryImage(activeImgIdx - 1));
+  if (lightboxNext) lightboxNext.addEventListener('click', () => renderGalleryImage(activeImgIdx + 1));
+  if (closeLightboxBtn) closeLightboxBtn.addEventListener('click', closeLightbox);
+  if (lightbox) {
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox || e.target.classList.contains('lightbox-stage')) {
+        closeLightbox();
+      }
+    });
+  }
   if (closeModalBtn) closeModalBtn.addEventListener('click', closeProjectModal);
   if (modal) {
     modal.addEventListener('click', (e) => {
@@ -625,6 +673,16 @@
     });
   }
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeProjectModal();
+    if (e.key === 'Escape') {
+      if (lightbox && lightbox.classList.contains('open')) {
+        closeLightbox();
+      } else {
+        closeProjectModal();
+      }
+    } else if (e.key === 'ArrowLeft' && modal && modal.classList.contains('open')) {
+      renderGalleryImage(activeImgIdx - 1);
+    } else if (e.key === 'ArrowRight' && modal && modal.classList.contains('open')) {
+      renderGalleryImage(activeImgIdx + 1);
+    }
   });
 })();

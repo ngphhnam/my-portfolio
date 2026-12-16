@@ -705,6 +705,8 @@
             </div>
             <button type="button" class="gallery-nav prev" id="galleryPrev" aria-label="Previous image">◀</button>
             <button type="button" class="gallery-nav next" id="galleryNext" aria-label="Next image">▶</button>
+            <button type="button" class="gallery-zoom-btn" id="galleryZoomBtn" aria-label="View full size image">ZOOM ⤢</button>
+            <span class="gallery-counter" id="galleryCounter">1 / 1</span>
           </div>
           <div class="modal-thumbs" id="modalThumbs"></div>
         </div>
@@ -729,6 +731,19 @@
           </div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Image Lightbox -->
+  <div class="lightbox-overlay" id="imageLightbox" aria-hidden="true">
+    <div class="lightbox-topbar">
+      <span class="mono-badge" id="lightboxCounter">IMAGE 1 / 1</span>
+      <button type="button" class="brutal-btn-sm btn-secondary" id="closeLightboxBtn">CLOSE [ESC] ✕</button>
+    </div>
+    <div class="lightbox-stage">
+      <button type="button" class="gallery-nav prev" id="lightboxPrev" aria-label="Previous image">◀</button>
+      <img id="lightboxImg" src="" alt="Full size preview" />
+      <button type="button" class="gallery-nav next" id="lightboxNext" aria-label="Next image">▶</button>
     </div>
   </div>
 

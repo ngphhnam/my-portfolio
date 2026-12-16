@@ -448,8 +448,9 @@
       live: 'https://dieunha.store',
       github: '',
       images: [
-        './images/dieunha-1.png',
-        './images/dieunha-2.png'
+        './images/dieunha-1.jpg',
+        './images/dieunha-2.jpg',
+        './images/dieunha-3.jpg'
       ]
     },
     bewaco: {
@@ -468,8 +469,9 @@
       live: '',
       github: '',
       images: [
-        './images/bewaco-1.png',
-        './images/bewaco-2.png'
+        './images/bewaco-1.jpg',
+        './images/bewaco-2.jpg',
+        './images/bewaco-3.jpg'
       ]
     },
     phuhoafresh: {
@@ -498,29 +500,8 @@
         './images/phf-7.jpg'
       ]
     },
-    speaking: {
-      code: 'P_07 // AI IELTS SPEAKING',
-      period: '10/2025 – 01/2026',
-      category: 'AI & SPEECH',
-      title: 'AI IELTS Speaking Practice Website',
-      desc: 'Built an AI-powered IELTS Speaking practice website that helps learners improve their speaking skills through real-time speech recognition, automated scoring, and personalized feedback.',
-      features: [
-        'Real-time speech-to-text processing using modern Speech Recognition APIs.',
-        'Automated scoring engine based on official IELTS band descriptors (Pronunciation, Fluency & Coherence, Lexical Resource, Grammatical Range & Accuracy).',
-        'AI-generated model answers and personalized improvement tips for every practice session.',
-        'Realistic IELTS-style speaking simulations with accurate timing (Part 1, Part 2 cue cards, Part 3 discussion).',
-        'Progress tracking dashboard with visual charts to show score improvement over time.'
-      ],
-      tech: ['Next.js', 'React.js', 'Node.js (Express)', 'PostgreSQL', 'Speech Recognition APIs', 'AI/LLM APIs', 'Tailwind CSS', 'Docker'],
-      live: 'https://speaking-practice.ddns.net',
-      github: 'https://github.com/ngphhnam/speaking-ui',
-      images: [
-        './images/speaking-1.png',
-        './images/speaking-2.png'
-      ]
-    },
     quizlearn: {
-      code: 'P_08 // QUIZLEARN FLASHCARDS',
+      code: 'P_07 // QUIZLEARN FLASHCARDS',
       period: '12/2024 – 04/2025',
       category: 'EDTECH / FULLSTACK',
       title: 'QuizLearn Flashcards Platform',
@@ -543,7 +524,7 @@
       ]
     },
     ecommerce: {
-      code: 'P_09 // MULTI-VENDOR E-COMMERCE',
+      code: 'P_08 // MULTI-VENDOR E-COMMERCE',
       period: '06/2024 – 09/2024',
       category: 'E-COMMERCE',
       title: 'Multi-Vendor E-Commerce Website',
@@ -558,8 +539,9 @@
       live: 'https://e-commerce-vendors.vercel.app',
       github: 'https://github.com/nphnamm/E-commerce-UI',
       images: [
-        './images/ecommerce-1.png',
-        './images/ecommerce-2.png'
+        './images/ecommerce-1.jpg',
+        './images/ecommerce-2.jpg',
+        './images/ecommerce-3.jpg'
       ]
     }
   };
